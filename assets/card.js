@@ -53,8 +53,13 @@ window.SajuCard = (function () {
 
     ctx.fillStyle = '#7A6F63';
     ctx.font = '400 27px ' + sans;
-    ctx.fillText(saju.solarLabel + ' ' + (saju.timeKnown ? saju.timeLabel : '시간 모름')
+    ctx.fillText(saju.solarLabel + ' ' + (saju.timeKnown ? saju.trueSolar.label + ' (진태양시)' : '시간 모름')
       + ' · ' + (saju.gender === 'female' ? '여' : '남') + ' · ' + saju.zodiac + '띠', W / 2, 262);
+    if (saju.regionLabel) {
+      ctx.fillStyle = '#A79C8B';
+      ctx.font = '400 20px ' + sans;
+      ctx.fillText('📍 ' + saju.regionLabel + ' 출생 · 경도 ' + (saju.trueSolar ? saju.trueSolar.offset : 0) + '분 보정', W / 2, 296);
+    }
 
     // 사주 원국 4칸
     var boxY = 312, boxH = 190, gap = 18;
@@ -163,7 +168,7 @@ window.SajuCard = (function () {
     ctx.fillText('내 사주에 맞는 병원·진료과 테스트', W / 2, H - 108);
     ctx.fillStyle = '#B08927';
     ctx.font = '500 21px ' + sans;
-    ctx.fillText('saju-med-fit.github.io', W / 2, H - 74);
+    ctx.fillText('dg050106yuri.github.io/saju-med-fit', W / 2, H - 74);
     ctx.fillStyle = '#A79C8B';
     ctx.font = '400 17px ' + sans;
     ctx.fillText('재미로 보는 사주 콘텐츠 · 의학적 진단이 아닙니다', W / 2, H - 46);

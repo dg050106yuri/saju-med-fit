@@ -243,6 +243,7 @@
     }).join('');
 
     var reg = REGIONS.filter(function (r) { return r.v === state.region; })[0] || REGIONS[0];
+    saju.regionLabel = reg.v === 'custom' ? '직접 입력' : reg.label;
     var shifted = saju.timeKnown && saju.trueSolar.dayShift !== 0;
     var trueSolarLine = saju.timeKnown
       ? '<div class="ts-line">📍 ' + esc(reg.v === 'custom' ? '직접 입력' : reg.label) + ' 출생 · 경도 '
