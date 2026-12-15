@@ -103,9 +103,9 @@ a:hover { text-decoration: underline; }
 .brand:hover { text-decoration: none; }
 .brand .mark {
   width: 27px; height: 27px; border-radius: 10px; display: grid; place-items: center;
-  background: linear-gradient(140deg, #B9A6FF 0%, #A8D8F7 55%, #A9E7CB 100%);
+  background: linear-gradient(140deg, #9E7BF3 0%, #8FBDEB 55%, #6FD3AD 100%);
   color: #fff; font-size: 13px;
-  box-shadow: 0 4px 12px rgba(140, 110, 220, .28);
+  box-shadow: 0 4px 12px rgba(140, 110, 220, .32);
 }
 .nav { margin-left: auto; display: flex; gap: 14px; font-size: 13.5px; color: var(--ink-3); }
 .nav a { color: var(--ink-3); }

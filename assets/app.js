@@ -544,6 +544,7 @@
     });
     regionSel.addEventListener('change', function () {
       var r = REGIONS.filter(function (x) { return x.v === regionSel.value; })[0];
+      state.region = r.v;
       var wrap = $('#manualLon');
       if (r.v === 'custom') { wrap.style.display = 'flex'; if (!lonInput.value) lonInput.value = 128.6; state.offset = Math.round(((+lonInput.value) - 135) * 4); }
       else { wrap.style.display = 'none'; state.offset = r.off; }
