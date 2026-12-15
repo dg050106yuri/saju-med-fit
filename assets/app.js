@@ -234,7 +234,7 @@
 
     var topCards = top.map(function (x, i) {
       var d = x.dept;
-      return '<div class="match-card ' + (i === 0 ? 'top' : '') + '">'
+      return '<div class="match-card r' + (i + 1) + (i === 0 ? ' top' : '') + '">'
         + '<div class="rank">' + (i + 1) + '</div>'
         + '<div class="rc-main"><div class="rc-name"><span class="rc-emoji">' + d.emoji + '</span>' + esc(d.name)
         + '<small>' + esc(d.short) + ' · ' + esc(d.keyTag) + '</small></div>'
@@ -304,9 +304,9 @@
         + '<p class="section-sub">수·금은 밤, 화·목은 낮에 강한 기운입니다</p>'
         + '<div class="shift">'
         + '<div class="shift-row"><div class="sh-top"><b>🌙 3교대·야간 적성</b><span>' + shift.night + '점</span></div>'
-        + '<div class="track"><div class="fill" style="width:0%;background:linear-gradient(90deg,#7C93A8,#37617F)" data-w="' + shift.night + '"></div></div></div>'
+        + '<div class="track"><div class="fill" style="width:0%;background:linear-gradient(90deg,#C7D8FB,#8FAEEF)" data-w="' + shift.night + '"></div></div></div>'
         + '<div class="shift-row"><div class="sh-top"><b>☀️ 데이근무 적성</b><span>' + shift.day + '점</span></div>'
-        + '<div class="track"><div class="fill" style="width:0%;background:linear-gradient(90deg,#E0A96D,#C4553A)" data-w="' + shift.day + '"></div></div></div>'
+        + '<div class="track"><div class="fill" style="width:0%;background:linear-gradient(90deg,#FFE0B8,#FFA97C)" data-w="' + shift.day + '"></div></div></div>'
         + '</div>'
         + '<div class="shift-verdict">'
         + (shift.night > shift.day
