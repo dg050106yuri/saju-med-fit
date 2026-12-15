@@ -126,7 +126,8 @@ out = (tpl
        .replace("{{JSONLD}}", json.dumps(ld, ensure_ascii=False, separators=(",", ":")))
        .replace("{{CANONICAL}}", CANONICAL)
        .replace("{{YEAR}}", str(today.year))
-       .replace("{{TODAY}}", today.strftime("%Y년 %m월 %d일")))
+       .replace("{{TODAY}}", today.strftime("%Y년 %m월 %d일"))
+       .replace("{{VER}}", datetime.datetime.now().strftime("%Y%m%d%H%M")))
 ROOT.joinpath("index.html").write_text(out, encoding="utf-8")
 
 # sitemap / robots / ads.txt / .nojekyll
