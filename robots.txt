@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dg050106yuri.github.io/saju-med-fit/sitemap.xml
