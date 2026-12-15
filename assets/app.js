@@ -73,6 +73,14 @@
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2400);
   }
   function signed(n) { return (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n) + '분'; }
+  // 받침에 따라 조사를 고른다 (은/는, 이/가, 을/를)
+  function josa(word, withBatchim, withoutBatchim) {
+    var w = String(word || '').trim();
+    if (!w) return withBatchim;
+    var c = w.charCodeAt(w.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return withoutBatchim;
+    return ((c - 0xAC00) % 28) ? withBatchim : withoutBatchim;
+  }
 
   var state = { mode: 'nurse', calendar: 'solar', gender: 'male', region: 'seoul', offset: -32, hour12: null };
   var yearSel, monthSel, daySel, hourSel, minSel, regionSel, lonInput;
@@ -191,8 +199,8 @@
     return { night: Math.round(clamp(night, 8, 96)), day: Math.round(clamp(day, 8, 96)) };
   }
   function reasonFor(x, saju, mode) {
-    return x.dept.name + '은 ' + x.dom + '(' + EL_HANJA[x.dom] + ') 기운이 중심인 곳이라, '
-      + saju.dayMaster.label + '인 당신에게 ' + x.rel.tone + ' 자리예요. '
+    return x.dept.name + josa(x.dept.name, '은', '는') + ' ' + x.dom + '(' + EL_HANJA[x.dom] + ') 기운이 중심인 곳이라, '
+      + saju.dayMaster.label + ' 일간인 당신에게 ' + x.rel.tone + ' 자리예요. '
       + (mode === 'nurse' ? x.dept.nurse : x.dept.general);
   }
 
@@ -360,7 +368,9 @@
       + '<div class="match-reason">① ' + reasonFor(top[0], saju, mode) + '</div>'
       + '<div class="worst"><div class="w-head"><span>' + worst.dept.emoji + '</span>워스트 케미 · ' + esc(worst.dept.name)
       + '<span style="margin-left:auto;font-size:13px;color:var(--ink-3)">' + worst.score + '%</span></div>'
-      + '<p>' + esc(worst.dept.caution) + '</p></div>'
+      + '<p>' + esc(worst.dept.name) + josa(worst.dept.name, '은', '는') + ' 강도 '
+      + worst.dept.intensity + ', 사람 상대 ' + worst.dept.people + '/5인데 사주에 그 기운이 모자라요. '
+      + esc(worst.dept.caution) + '</p></div>'
       + '<details class="ranking"><summary>33개 부서 전체 랭킹 보기</summary><div class="rank-list">' + rankItems + '</div></details>'
       + '</div>'
 
