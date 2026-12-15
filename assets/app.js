@@ -236,17 +236,20 @@
       var d = x.dept;
       return '<div class="match-card ' + (i === 0 ? 'top' : '') + '">'
         + '<div class="rank">' + (i + 1) + '</div>'
-        + '<div class="rc-emoji">' + d.emoji + '</div>'
-        + '<div class="rc-main"><div class="rc-name">' + esc(d.name) + '<small>' + esc(d.short) + ' · ' + esc(d.keyTag) + '</small></div>'
+        + '<div class="rc-main"><div class="rc-name"><span class="rc-emoji">' + d.emoji + '</span>' + esc(d.name)
+        + '<small>' + esc(d.short) + ' · ' + esc(d.keyTag) + '</small></div>'
         + '<div class="rc-desc">' + esc(d.desc) + '</div></div>'
         + '<div class="rc-score">' + x.score + '<span>%</span></div></div>';
     }).join('');
 
     var reg = REGIONS.filter(function (r) { return r.v === state.region; })[0] || REGIONS[0];
+    var shifted = saju.timeKnown && saju.trueSolar.dayShift !== 0;
     var trueSolarLine = saju.timeKnown
       ? '<div class="ts-line">📍 ' + esc(reg.v === 'custom' ? '직접 입력' : reg.label) + ' 출생 · 경도 '
         + signed(saju.trueSolar.offset) + ' 보정 → <b>진태양시 ' + saju.trueSolar.label + '</b>'
-        + ' <span>(표준시 ' + saju.timeLabel + ')</span></div>'
+        + ' <span>(표준시 ' + saju.timeLabel + ')</span>'
+        + (shifted ? '<br><span>경도 보정으로 날짜가 ' + (saju.trueSolar.dayShift < 0 ? '전날' : '다음날') + '로 넘어가 일주도 그 기준으로 계산했어요.</span>' : '')
+        + '</div>'
       : '<div class="ts-line">📍 ' + esc(reg.label) + ' · 태어난 시간을 몰라 시주는 제외하고 6글자로 계산했어요.</div>';
 
     var dw = saju.daewoon;
